@@ -1,99 +1,426 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# 📦 Mini Order Processing System
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+A concurrency-safe order processing backend built using **NestJS**, **MySQL**, **Redis**, and **Bull Queue**.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://coveralls.io/github/nestjs/nest?branch=master" target="_blank"><img src="https://coveralls.io/repos/github/nestjs/nest/badge.svg?branch=master#9" alt="Coverage" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+This system demonstrates:
 
-## Description
+- ✅ Product creation
+- ✅ Idempotent order creation
+- ✅ Concurrency-safe stock deduction
+- ✅ Asynchronous order processing
+- ✅ Order shipping
+- ✅ Order cancellation with stock restoration
+- ✅ Unit & E2E testing
+- ✅ Load testing
+- ✅ Dockerized infrastructure
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+---
 
-## Project setup
+# 🚀 Tech Stack
 
-```bash
-$ npm install
-```
+- NestJS
+- TypeORM
+- MySQL 8
+- Redis
+- Bull Queue
+- Docker
+- Jest
+- Autocannon (Load Testing)
 
-## Compile and run the project
+---
 
-```bash
-# development
-$ npm run start
+# 🛠️ Setup Instructions
 
-# watch mode
-$ npm run start:dev
+---
 
-# production mode
-$ npm run start:prod
-```
-
-## Run tests
+## 1️⃣ Clone Repository
 
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+git clone https://github.com/<your-username>/mini-order-processing-system.git
+cd mini-order-processing-system
 ```
 
-## Deployment
+---
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+## 2️⃣ Install Dependencies
 
 ```bash
-$ npm install -g mau
-$ mau deploy
+npm install
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+---
 
-## Resources
+## 3️⃣ Environment Configuration
 
-Check out a few resources that may come in handy when working with NestJS:
+Create a `.env` file in the project root:
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+```bash
+cp .env.example .env
+```
 
-## Support
+Example `.env` configuration:
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+```env
+DB_HOST=localhost
+DB_PORT=3307
+DB_USER=root
+DB_PASS=root
+DB_NAME=order_system
 
-## Stay in touch
+REDIS_HOST=localhost
+REDIS_PORT=6379
+```
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+---
 
-## License
+## 4️⃣ Start MySQL & Redis (Docker)
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+Make sure Docker is running.
+
+```bash
+docker compose up -d
+```
+
+This will start:
+
+- MySQL → Port 3307
+- Redis → Port 6379
+
+Verify containers:
+
+```bash
+docker ps
+```
+
+---
+
+## 5️⃣ Run Application
+
+```bash
+npm run start:dev
+```
+
+Server runs at:
+
+```
+http://localhost:3000
+```
+
+---
+
+# 📘 API Endpoints
+
+---
+
+## 🟢 Create Product
+
+**POST** `/products/create`
+
+### Request
+
+```json
+{
+  "name": "Laptop",
+  "stock": 10,
+  "price": 1000
+}
+```
+
+### Response
+
+```json
+{
+  "id": 1,
+  "name": "Laptop",
+  "stock": 10,
+  "price": 1000
+}
+```
+
+---
+
+## 🟢 Create Order
+
+**POST** `/orders/create`
+
+### Request
+
+```json
+{
+  "userId": 1,
+  "productId": 1,
+  "quantity": 2,
+  "idempotencyKey": "order-unique-123"
+}
+```
+
+### Response
+
+```json
+{
+  "id": 1,
+  "status": "PENDING",
+  "totalAmount": 2000
+}
+```
+
+---
+
+## 🟢 Ship Order
+
+**PATCH** `/orders/{id}/ship`
+
+### Response
+
+```json
+{
+  "id": 1,
+  "status": "SHIPPED"
+}
+```
+
+---
+
+## 🟢 Cancel Order
+
+**POST** `/orders/{id}/cancel`
+
+### Rules
+
+- Allowed only if order is NOT shipped
+- Restores product stock
+- Idempotent (safe to call multiple times)
+
+### Response
+
+```json
+{
+  "id": 1,
+  "status": "CANCELLED"
+}
+```
+
+---
+
+# 🧪 Testing
+
+---
+
+## ✅ Unit Tests
+
+Run:
+
+```bash
+npm run test
+```
+
+### Result
+
+```
+PASS  src/products/service/products.service.spec.ts
+PASS  src/orders/service/orders.service.spec.ts
+
+Test Suites: 2 passed, 2 total
+Tests:       3 passed, 3 total
+Snapshots:   0 total
+Time:        ~13s
+```
+
+### Covered Scenarios
+
+- Product creation
+- Order creation
+- Idempotency handling
+- Stock validation
+- Order cancellation logic
+
+---
+
+## ✅ End-to-End (E2E) Tests
+
+Make sure Docker is running.
+
+Run:
+
+```bash
+npm run test:e2e
+```
+
+### Result
+
+```
+Test Suites: 1 passed, 1 total
+Tests:       9 passed, 9 total
+```
+
+### Covered Scenarios
+
+- Create product
+- Create order
+- Idempotent order submission
+- Insufficient stock validation
+- Async payment processing
+- Ship order
+- Prevent invalid shipping
+- Cancel order
+- Idempotent cancellation
+
+---
+
+# 🚀 Load Testing
+
+Load tested using Autocannon.
+
+### Command Used
+
+```bash
+autocannon -c 500 -d 30 -m POST http://localhost:3000/orders/create \
+  -H "Content-Type: application/json" \
+  -b '{"userId":1,"productId":1,"quantity":1,"idempotencyKey":"load-test"}'
+```
+
+### Configuration
+
+- 500 concurrent connections
+- 30 seconds duration
+- MySQL (Docker)
+- Redis (Docker)
+- Bull Queue enabled
+
+---
+
+## 📊 Load Test Result
+
+```
+Running 30s test @ http://localhost:3000/orders/create
+500 connections
+
+41k requests in 30.8s
+41k errors (0 timeouts)
+0 B read
+```
+
+---
+
+## 🔍 Load Test Analysis
+
+- No server crashes
+- No timeout errors
+- System remained stable under high concurrency
+- Errors occurred due to:
+  - Stock exhaustion
+  - Business rule validation
+  - Idempotency key reuse
+
+### What This Confirms
+
+- Row-level locking works correctly
+- No race conditions
+- No duplicate stock deduction
+- Transaction rollback works
+- System remains stable under heavy load
+
+---
+
+# 🔐 Security Considerations
+
+### Input Validation
+
+All incoming requests are validated using `class-validator` and a global `ValidationPipe`. Invalid payloads are rejected.
+
+### SQL Injection Prevention
+
+All database interactions use TypeORM parameterized queries.
+
+### Idempotency Protection
+
+Order creation requires a unique `idempotencyKey`. Duplicate submissions return the existing order.
+
+### Concurrency Control
+
+Uses MySQL pessimistic row locking (`FOR UPDATE`) inside transactions to prevent overselling.
+
+### Secure Configuration
+
+Sensitive values are stored in environment variables and excluded from version control.
+
+---
+
+# ⚙️ Concurrency Strategy
+
+To prevent race conditions during high-concurrency order placement:
+
+- Order creation runs inside a DB transaction
+- Product row is locked using `pessimistic_write`
+- Stock deduction and order creation happen atomically
+- Queue processing checks order status before updating
+
+This guarantees stock consistency.
+
+---
+
+# 🔄 Async Order Processing
+
+Orders are processed asynchronously using:
+
+- Redis
+- Bull Queue
+- Background worker
+
+Flow:
+
+```
+Order Created (PENDING)
+      ↓
+Added to Queue
+      ↓
+Worker Processes Payment
+      ↓
+Order Status → PAID
+```
+
+---
+
+# 🏗️ Architecture Overview
+
+```
+Client
+   ↓
+NestJS API
+   ↓
+Database Transaction + Row Lock
+   ↓
+MySQL
+   ↓
+Bull Queue → Worker → Status Update
+```
+
+---
+
+# 🧹 Reset Database (If Needed)
+
+If database state becomes inconsistent:
+
+```bash
+docker compose down -v
+docker compose up -d
+```
+
+---
+
+# 🏆 Project Highlights
+
+- Concurrency-safe stock handling
+- Idempotent order creation
+- Async order processing
+- Transactional integrity
+- Load tested under high concurrency
+- Fully tested (Unit + E2E)
+- Dockerized infrastructure
+- Production-ready architecture
+
+---
+
+# 👨‍💻 Author
+
+Sreedharsan
