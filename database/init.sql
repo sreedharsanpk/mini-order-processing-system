@@ -23,6 +23,7 @@ CREATE TABLE IF NOT EXISTS order_items (
     product_id BIGINT,
     quantity INT,
     price DECIMAL(10,2),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (order_id) REFERENCES orders(id),
     FOREIGN KEY (product_id) REFERENCES products(id)
 );

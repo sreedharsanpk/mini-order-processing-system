@@ -20,6 +20,9 @@ export class OrderProcessor {
 
     this.logger.log(`Processing order ${orderId}`);
 
+    // 🔁 Simulate queue pickup delay (before DB access)
+    await new Promise((resolve) => setTimeout(resolve, 500));
+
     const order = await this.orderRepo.findOne({
       where: { id: orderId },
     });
@@ -29,7 +32,7 @@ export class OrderProcessor {
       return;
     }
 
-    // 🔐 Idempotency protection (VERY IMPORTANT)
+    // 🔐 Idempotency protection
     if (order.status !== OrderStatus.PENDING) {
       this.logger.log(`Order ${orderId} already processed`);
       return;

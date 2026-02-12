@@ -6,6 +6,11 @@ import { OrdersService } from '../service/orders.service';
 export class OrdersController {
     constructor(private readonly ordersService: OrdersService) {}
 
+    @Get()
+    findAll() {
+        return this.ordersService.findAll();
+    }
+
     @Post('create')
     create(@Body() dto: CreateOrderDto) {
     return this.ordersService.createOrder(dto);

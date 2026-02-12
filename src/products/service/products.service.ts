@@ -11,7 +11,21 @@ export class ProductsService {
     ) {}
 
     async create(name: string, stock: number, price: number) {
-    const product = this.productRepo.create({ name, stock, price });
-    return this.productRepo.save(product);
+        const product = this.productRepo.create({
+            name,
+            stock,
+            price,
+        });
+        return this.productRepo.save(product);
+    }
+
+    async findAll() {
+        return this.productRepo.find();
+    }
+
+    async findOne(id: number) {
+        return this.productRepo.findOne({
+            where: { id },
+        });
     }
 }

@@ -139,6 +139,48 @@ http://localhost:3000
 
 ---
 
+## 🟢 Get All Products
+
+**GET** `/products`
+
+### Response
+
+```json
+[
+  {
+    "id": 1,
+    "name": "Laptop",
+    "stock": 10,
+    "price": 1000
+  },
+  {
+    "id": 2,
+    "name": "Mouse",
+    "stock": 50,
+    "price": 29.99
+  }
+]
+```
+
+---
+
+## 🟢 Get Product by ID
+
+**GET** `/products/:id`
+
+### Response
+
+```json
+{
+  "id": 1,
+  "name": "Laptop",
+  "stock": 10,
+  "price": 1000
+}
+```
+
+---
+
 ## 🟢 Create Order
 
 **POST** `/orders/create`
@@ -176,6 +218,53 @@ http://localhost:3000
 {
   "id": 1,
   "status": "SHIPPED"
+}
+```
+
+---
+
+## 🟢 Get All Orders
+
+**GET** `/orders`
+
+### Response
+
+```json
+[
+  {
+    "id": 1,
+    "userId": 1,
+    "status": "PENDING",
+    "totalAmount": 200.00,
+    "idempotencyKey": "unique-key-123",
+    "orderItems": [
+      {
+        "id": 1,
+        "orderId": 1,
+        "productId": 1,
+        "quantity": 2,
+        "price": 100.00
+      }
+    ]
+  }
+]
+```
+
+---
+
+## 🟢 Get Order by ID
+
+**GET** `/orders/{id}`
+
+### Response
+
+```json
+{
+  "id": 1,
+  "userId": 1,
+  "status": "PENDING",
+  "totalAmount": 200.00,
+  "idempotencyKey": "unique-key-123"
 }
 ```
 

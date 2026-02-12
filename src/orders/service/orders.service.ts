@@ -73,10 +73,10 @@ export class OrdersService {
 
             // Insert order item
             const orderItem = manager.create(OrderItem, {
-            orderId: savedOrder.id,
-            productId: dto.productId,
-            quantity: dto.quantity,
-            price: product.price,
+                order: savedOrder,
+                productId: dto.productId,
+                quantity: dto.quantity,
+                price: product.price,
             });
 
             await manager.save(orderItem);
@@ -111,6 +111,12 @@ export class OrdersService {
         });
     }
 
+    async findAll() {
+        return this.orderRepo.find({
+            relations: ['orderItems', 'orderItems.product'],
+        });
+    }
+
     async cancelOrder(orderId: number) {
         return this.dataSource.transaction(async (manager) => {
 
@@ -136,7 +142,7 @@ export class OrdersService {
 
             // Get order items
             const orderItems = await manager.find(OrderItem, {
-            where: { orderId: order.id },
+            where: { order: { id: order.id } },
             });
 
             // Restore stock (lock each product)
